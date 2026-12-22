@@ -1,0 +1,6 @@
+name = "storidomaroc"
+main = "dist/index.js"
+compatibility_date = "2024-12-01"
+
+[env.production]
+name = "storidomaroc"
