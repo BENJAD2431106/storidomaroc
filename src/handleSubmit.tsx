@@ -1,7 +1,5 @@
 import type { FormEvent } from "react";
 
-const ntfyEndpoint = process.env.NEXT_PUBLIC_NTFY_TOPIC_URL || "";
-
 export async function handleSubmit(event: FormEvent<HTMLFormElement>) {
   event.preventDefault();
   const form = event.currentTarget;
@@ -12,13 +10,6 @@ export async function handleSubmit(event: FormEvent<HTMLFormElement>) {
   const city = formData.get("city")?.toString().trim() || "";
   const service = formData.get("service")?.toString().trim() || "";
   const message = formData.get("message")?.toString().trim() || "";
-
-  if (!ntfyEndpoint) {
-    return {
-      type: "error",
-      message: "Ajoute NEXT_PUBLIC_NTFY_TOPIC_URL pour activer l'envoi."
-    };
-  }
 
   const payload = [
     "Nouvelle demande Storido",
@@ -31,14 +22,8 @@ export async function handleSubmit(event: FormEvent<HTMLFormElement>) {
   ].join("\n");
 
   try {
-    const response = await fetch(ntfyEndpoint, {
+    const response = await fetch("/api/contact", {
       method: "POST",
-      headers: {
-        "Content-Type": "text/plain; charset=utf-8",
-        Title: "Demande site Storido",
-        Priority: "default",
-        Tags: "email,house"
-      },
       body: payload
     });
 
