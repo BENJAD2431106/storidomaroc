@@ -25,6 +25,9 @@ export async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     const workerUrl = process.env.NEXT_PUBLIC_WORKER_URL || "https://storidomaroc-contact.storidomaroc.workers.dev";
     const response = await fetch(workerUrl, {
       method: "POST",
+      headers: {
+        "Content-Type": "text/plain; charset=utf-8"
+      },
       body: payload
     });
 
